@@ -18,5 +18,6 @@ public class LoggingFilter implements Filter {
             throws IOException, ServletException {
         System.out.println("Request entered in Logging filter");
         chain.doFilter(request, response);
+        System.out.println("Request exited from Logging filter");
     }
 }

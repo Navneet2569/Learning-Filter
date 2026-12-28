@@ -6,6 +6,6 @@ import org.springframework.stereotype.Service;
 public class StudentService {
 
     public void createStudent() {
-        // TODO: Implement student creation logic
+        System.out.println("Student created in Student service");
     }
 }
