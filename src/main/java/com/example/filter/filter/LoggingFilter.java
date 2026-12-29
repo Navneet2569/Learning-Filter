@@ -9,6 +9,8 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Component
 public class LoggingFilter implements Filter {
@@ -16,8 +18,15 @@ public class LoggingFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        System.out.println("Request entered in Logging filter");
+
+        HttpServletRequest httpRequest = (HttpServletRequest) request;
+        HttpServletResponse httpResponse = (HttpServletResponse) response;
+
+        // Request Log
+        System.out.println("Incoming Request: " + httpRequest.getMethod() + " " + httpRequest.getRequestURI());
+
         chain.doFilter(request, response);
-        System.out.println("Request exited from Logging filter");
+        // Response Log
+        System.out.println("Outgoing Response: " + httpResponse.getStatus());
     }
 }
