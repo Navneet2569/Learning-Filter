@@ -3,8 +3,6 @@ package com.example.filter.filter;
 import java.io.IOException;
 import java.util.UUID;
 
-import org.springframework.stereotype.Component;
-
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -13,7 +11,7 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@Component
+// @Component
 public class LoggingFilter implements Filter {
 
     @Override
