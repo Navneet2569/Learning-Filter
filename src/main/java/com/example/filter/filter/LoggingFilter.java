@@ -20,6 +20,8 @@ public class LoggingFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
 
+        long startTime = System.currentTimeMillis();
+
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
 
@@ -30,8 +32,14 @@ public class LoggingFilter implements Filter {
         // Request Log
         System.out.println("Incoming Request: " + httpRequest.getMethod() + " " + httpRequest.getRequestURI());
 
-        chain.doFilter(request, response);
-        // Response Log
-        System.out.println("Outgoing Response: " + httpResponse.getStatus());
+        try {
+            chain.doFilter(request, response);
+        } finally {
+            long endTime = System.currentTimeMillis();
+            long duration = endTime - startTime;
+            // Response Log
+            System.out.println("Outgoing Response: " + httpResponse.getStatus());
+            System.out.println("API Response Time: " + duration + "ms");
+        }
     }
 }
