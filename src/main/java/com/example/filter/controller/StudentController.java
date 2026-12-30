@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.filter.dto.Student;
+import com.example.filter.dto.StudentResponseDTO;
 import com.example.filter.service.StudentService;
 
 @RestController
@@ -20,8 +21,8 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createStudent(@RequestBody Student student) {
-        studentService.createStudent(student);
-        return ResponseEntity.ok("Student created successfully");
+    public ResponseEntity<StudentResponseDTO> createStudent(@RequestBody Student student) {
+        StudentResponseDTO studentResponseDTO = studentService.createStudent(student);
+        return ResponseEntity.ok(studentResponseDTO);
     }
 }

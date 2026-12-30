@@ -3,19 +3,16 @@ package com.example.filter.service;
 import org.springframework.stereotype.Service;
 
 import com.example.filter.dto.Student;
+import com.example.filter.dto.StudentResponseDTO;
 
 @Service
 public class StudentService {
 
-    public void createStudent(Student student) {
-        System.out.println("Student created in Student service");
-        System.out.println(student.getId());
-        System.out.println(student.getName());
-        System.out.println(student.getEmail());
+    public StudentResponseDTO createStudent(Student student) {
+        StudentResponseDTO studentResponseDTO = new StudentResponseDTO();
 
-        // try {
-        // Thread.sleep(2000);
-        // } catch (InterruptedException e) {
-        // }
+        studentResponseDTO.setName(student.getName());
+        studentResponseDTO.setMessage("Student created successfully");
+        return studentResponseDTO;
     }
 }
